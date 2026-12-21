@@ -1,8 +1,13 @@
 package com.pluralsight.dealership.models;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
+@Entity
+@Table(name="vehicles")
 public class Vehicle {
     private int vin;
     private int year;
