@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 @Entity
-@Table(name="sales-contracts")
+@Table(name="sales_contracts")
 public class SalesContract extends Contract {
     private BigDecimal salesTax;
     private BigDecimal recordingFee;
@@ -122,7 +122,7 @@ public class SalesContract extends Contract {
         StringBuilder contract = new StringBuilder("\nSales contract" +
                 "\nVehicle: " + getVehicleSold().getYear()
                 + "|" + getVehicleSold().getMake() + "|" + getVehicleSold().getModel()
-                + "|" + getVehicleSold().getVehicleType() + "|" + getVehicleSold().getColor()
+                + "|" + getVehicleSold().getType() + "|" + getVehicleSold().getColor()
                 + "|" + getVehicleSold().getOdometer() + " miles " +
                 "\nBase price: $" + getVehicleSold().getPrice() +
                 "\nSales tax (" + getSalesTax() + "%): $" + getVehicleSold().getPrice().multiply(salesTax).divide(BigDecimal.valueOf(100.00)) +
@@ -158,7 +158,7 @@ public class SalesContract extends Contract {
         return "\n" + "SALE" + "|" + getDate() + "|" + getName() + "|" + getCustomerEmail()
                 + "|" + getVehicleSold().getVin() + "|" + getVehicleSold().getYear()
                 + "|" + getVehicleSold().getMake() + "|" + getVehicleSold().getModel()
-                + "|" + getVehicleSold().getVehicleType() + "|" + getVehicleSold().getColor()
+                + "|" + getVehicleSold().getType() + "|" + getVehicleSold().getColor()
                 + "|" + getVehicleSold().getOdometer() + "|" + getVehicleSold().getPrice()
                 + "|" + tax + "|" + getRecordingFee() + "|" + getProcessingFee()
                 + "|" + getTotalPrice() + "|" + financed + "|" + getMonthlyPayment();

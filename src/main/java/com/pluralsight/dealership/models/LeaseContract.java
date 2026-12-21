@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 @Entity
-@Table(name="lease-contracts")
+@Table(name="lease_contracts")
 public class LeaseContract extends Contract {
     private BigDecimal expectedEndingValue; // 50% of the original price
     private BigDecimal leaseFee; // 7% of the original price

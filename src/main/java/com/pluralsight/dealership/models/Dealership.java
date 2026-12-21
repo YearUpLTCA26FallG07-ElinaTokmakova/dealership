@@ -109,7 +109,7 @@ public class Dealership {
         // if type matches – add to result list
         ArrayList<Vehicle> result = new ArrayList<>();
         for (Vehicle v : inventory) {
-            if (v.getVehicleType().toLowerCase().contains(vehicleType)) {
+            if (v.getType().toLowerCase().contains(vehicleType)) {
                 result.add(v);
             }
         }
@@ -126,15 +126,15 @@ public class Dealership {
         }
     }
 
-    public boolean removeVehicle(int vin) {
-        return inventory.removeIf(v -> v.getVin() == vin);
+    public boolean removeVehicle(String vin) {
+        return inventory.removeIf(v -> v.getVin().equalsIgnoreCase(vin));
     }
 
     // Find vehicle from inventory if vin matches
-    public Vehicle getVehicleByVin(int vin) {
+    public Vehicle getVehicleByVin(String vin) {
         // if vin matches – return
         for (Vehicle v : inventory) {
-            if (vin == v.getVin()) {
+            if (vin.equalsIgnoreCase(v.getVin())) {
                 return v;
             }
         }

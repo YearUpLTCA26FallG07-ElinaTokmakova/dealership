@@ -1,7 +1,6 @@
 package com.pluralsight.dealership.models;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -9,31 +8,51 @@ import java.math.RoundingMode;
 @Entity
 @Table(name="vehicles")
 public class Vehicle {
-    private int vin;
+
+    @Id
+    @Column(name = "vehicle_id", length = 17, nullable = false)
+    private String vin;
+
+    @Column(name = "year")
     private int year;
+
+    @Column(name = "make")
     private String make;
+
+    @Column(name = "model")
     private String model;
-    private String vehicleType; // car, truck, etc.
+
+    @Column(name = "type")
+    private String type; // car, truck, etc.
+
+    @Column(name = "color")
     private String color;
-    private int odometer;
+
+    @Column(name = "miles")
+    private int miles;
+
+    @Column(name = "price")
     private BigDecimal price;
 
-    public Vehicle(int vin, int year, String make, String model, String vehicleType, String color, int odometer, BigDecimal price) {
+    public Vehicle() {
+    }
+
+    public Vehicle(String vin, int year, String make, String model, String type, String color, int miles, BigDecimal price) {
         this.vin = vin;
         this.year = year;
         this.make = make;
         this.model = model;
-        this.vehicleType = vehicleType;
+        this.type = type;
         this.color = color;
-        this.odometer = odometer;
+        this.miles = miles;
         this.price = price.setScale(2, RoundingMode.HALF_UP);
     }
 
-    public int getVin() {
+    public String getVin() {
         return vin;
     }
 
-    public void setVin(int vin) {
+    public void setVin(String vin) {
         this.vin = vin;
     }
 
@@ -61,12 +80,12 @@ public class Vehicle {
         this.model = model;
     }
 
-    public String getVehicleType() {
-        return vehicleType;
+    public String getType() {
+        return type;
     }
 
-    public void setVehicleType(String vehicleType) {
-        this.vehicleType = vehicleType;
+    public void setType(String type) {
+        this.type = type;
     }
 
     public String getColor() {
@@ -78,11 +97,11 @@ public class Vehicle {
     }
 
     public int getOdometer() {
-        return odometer;
+        return miles;
     }
 
-    public void setOdometer(int odometer) {
-        this.odometer = odometer;
+    public void setOdometer(int miles) {
+        this.miles = miles;
     }
 
     public BigDecimal getPrice() {
@@ -96,13 +115,13 @@ public class Vehicle {
     @Override
     public String toString() {
         return String.format("""
-                ║ %-5d ║ %-4d ║ %-13s ║ %-14s ║ %-8s ║ %-9s ║ %10d ║ %11.2f ║""",
-                vin, year, make, model, vehicleType, color, odometer, price);
+                ║ %-5s ║ %-4d ║ %-13s ║ %-14s ║ %-8s ║ %-9s ║ %10d ║ %11.2f ║""",
+                vin, year, make, model, type, color, miles, price);
     }
 
     // use for adding new vehicles to .csv file
     public String toEncodedString(){
         return "\n" + getVin() + "|" + getYear() + "|" + getMake() + "|" + getModel()
-                + "|" + getVehicleType() + "|" + getColor() + "|" + getOdometer() + "|" + getPrice();
+                + "|" + getType() + "|" + getColor() + "|" + getOdometer() + "|" + getPrice();
     }
 }
