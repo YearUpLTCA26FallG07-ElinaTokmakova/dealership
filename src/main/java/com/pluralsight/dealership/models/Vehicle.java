@@ -10,7 +10,7 @@ import java.math.RoundingMode;
 public class Vehicle {
 
     @Id
-    @Column(name = "vehicle_id", length = 17, nullable = false)
+    @Column(name = "vin", length = 17, nullable = false)
     private String vin;
 
     @Column(name = "year")

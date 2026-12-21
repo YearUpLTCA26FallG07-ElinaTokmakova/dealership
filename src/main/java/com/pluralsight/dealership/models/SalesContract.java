@@ -6,8 +6,8 @@ import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-@Entity
-@Table(name="sales_contracts")
+//@Entity
+//@Table(name="sales_contracts")
 public class SalesContract extends Contract {
     private BigDecimal salesTax;
     private BigDecimal recordingFee;

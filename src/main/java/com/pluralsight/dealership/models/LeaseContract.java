@@ -6,8 +6,8 @@ import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-@Entity
-@Table(name="lease_contracts")
+//@Entity
+//@Table(name="lease_contracts")
 public class LeaseContract extends Contract {
     private BigDecimal expectedEndingValue; // 50% of the original price
     private BigDecimal leaseFee; // 7% of the original price
@@ -73,7 +73,7 @@ public class LeaseContract extends Contract {
         return "\nSales contract" +
                 "\nVehicle: " + getVehicleSold().getYear()
                 + "|" + getVehicleSold().getMake() + "|" + getVehicleSold().getModel()
-                + "|" + getVehicleSold().getVehicleType() + "|" + getVehicleSold().getColor()
+                + "|" + getVehicleSold().getType() + "|" + getVehicleSold().getColor()
                 + "|" + getVehicleSold().getOdometer() + " miles " +
                 "\nBase price: $" + getVehicleSold().getPrice() +
                 "\nResidual price after paying off: $" + getExpectedEndingValue() +
@@ -92,7 +92,7 @@ public class LeaseContract extends Contract {
         return "\n" + "LEASE" + "|" + getDate() + "|" + getName() + "|" + getCustomerEmail()
                 + "|" + getVehicleSold().getVin() + "|" + getVehicleSold().getYear()
                 + "|" + getVehicleSold().getMake() + "|" + getVehicleSold().getModel()
-                + "|" + getVehicleSold().getVehicleType() + "|" + getVehicleSold().getColor()
+                + "|" + getVehicleSold().getType() + "|" + getVehicleSold().getColor()
                 + "|" + getVehicleSold().getOdometer() + "|" + getVehicleSold().getPrice()
                 + "|" + getExpectedEndingValue() + "|" + getLeaseFee() + "|" + getTotalPrice()
                 + "|" + getMonthlyPayment();
