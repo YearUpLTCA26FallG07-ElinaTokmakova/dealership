@@ -170,4 +170,14 @@ public class VehicleController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
+    /**
+     * Delete vehicle
+     * @return 204 no content
+     */
+    @DeleteMapping("/{vin}")
+    public ResponseEntity<Void> deleteVehicle(@PathVariable String vin){
+        vehicleService.deleteVehicle(vin);
+        return ResponseEntity.noContent().build();
+    }
 }

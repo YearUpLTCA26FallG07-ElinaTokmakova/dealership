@@ -200,17 +200,16 @@ public class VehicleService {
                     return vehicleRepository.save(existing);
                 });
     }
+
+    /**
+     * Find existing vehicle by vin and delete it
+     */
+    public void deleteVehicle(String vin) {
+        vehicleRepository.deleteById(vin);
+    }
 }
 
-//
-//    /**
-//     * Find existing product by id and deletes it
-//     *
-//     * @param id product id
-//     */
-//    public void deleteProduct(Long id) {
-//        productRepository.deleteById(id);
-//    }
+
 //
 //    /**
 //     * Find products by id
