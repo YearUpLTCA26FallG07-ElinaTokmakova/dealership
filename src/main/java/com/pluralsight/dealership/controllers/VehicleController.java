@@ -2,11 +2,11 @@ package com.pluralsight.dealership.controllers;
 
 import com.pluralsight.dealership.models.Vehicle;
 import com.pluralsight.dealership.services.VehicleService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -36,6 +36,7 @@ public class VehicleController {
 
     /**
      * Get a vehicle by vin
+     *
      * @return vehicle or 404 not found
      */
     @GetMapping("/{vin}")
@@ -47,6 +48,7 @@ public class VehicleController {
 
     /**
      * Gets all vehicles above or equal minimum price
+     *
      * @return list
      */
     @GetMapping("/minprice/{minPrice}")
@@ -56,6 +58,7 @@ public class VehicleController {
 
     /**
      * Gets all vehicles less or equal maximum price
+     *
      * @return list
      */
     @GetMapping("/maxprice/{maxPrice}")
@@ -65,6 +68,7 @@ public class VehicleController {
 
     /**
      * Get vehicles by make
+     *
      * @return list
      */
     @GetMapping("/make/{make}")
@@ -74,6 +78,7 @@ public class VehicleController {
 
     /**
      * Get vehicles by make
+     *
      * @return list
      */
     @GetMapping("/model/{model}")
@@ -83,6 +88,7 @@ public class VehicleController {
 
     /**
      * Get vehicles by minimum year
+     *
      * @return list or 400 bad request if not int
      */
     @GetMapping("/minyear/{minYear}")
@@ -133,5 +139,19 @@ public class VehicleController {
     @GetMapping("/maxmiles/{maxMiles}")
     public List<Vehicle> getVehiclesByMaxMiles(@PathVariable int maxMiles) {
         return vehicleService.getVehiclesByMaxMiles(maxMiles);
+    }
+
+    /**
+     * Add a new product
+     * @return 201 Created status or 400 bad request if vin already exists in database
+     */
+    @PostMapping
+    public ResponseEntity<?> addNewVehicle(@RequestBody Vehicle vehicle) {
+        try {
+            Vehicle newVehicle = vehicleService.addNewVehicle(vehicle);
+            return ResponseEntity.status(HttpStatus.CREATED).body(newVehicle);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 }

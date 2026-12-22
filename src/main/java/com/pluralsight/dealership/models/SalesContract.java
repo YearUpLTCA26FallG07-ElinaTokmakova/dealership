@@ -123,7 +123,7 @@ public class SalesContract extends Contract {
                 "\nVehicle: " + getVehicleSold().getYear()
                 + "|" + getVehicleSold().getMake() + "|" + getVehicleSold().getModel()
                 + "|" + getVehicleSold().getType() + "|" + getVehicleSold().getColor()
-                + "|" + getVehicleSold().getOdometer() + " miles " +
+                + "|" + getVehicleSold().getMiles() + " miles " +
                 "\nBase price: $" + getVehicleSold().getPrice() +
                 "\nSales tax (" + getSalesTax() + "%): $" + getVehicleSold().getPrice().multiply(salesTax).divide(BigDecimal.valueOf(100.00)) +
                 "\nRecording fee: $" + getRecordingFee() +
@@ -159,7 +159,7 @@ public class SalesContract extends Contract {
                 + "|" + getVehicleSold().getVin() + "|" + getVehicleSold().getYear()
                 + "|" + getVehicleSold().getMake() + "|" + getVehicleSold().getModel()
                 + "|" + getVehicleSold().getType() + "|" + getVehicleSold().getColor()
-                + "|" + getVehicleSold().getOdometer() + "|" + getVehicleSold().getPrice()
+                + "|" + getVehicleSold().getMiles() + "|" + getVehicleSold().getPrice()
                 + "|" + tax + "|" + getRecordingFee() + "|" + getProcessingFee()
                 + "|" + getTotalPrice() + "|" + financed + "|" + getMonthlyPayment();
     }

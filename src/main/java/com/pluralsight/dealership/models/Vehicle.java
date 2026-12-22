@@ -1,37 +1,41 @@
 package com.pluralsight.dealership.models;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.LocalDate;
 
 @Entity
 @Table(name="vehicles")
 public class Vehicle {
 
     @Id
-    @Column(name = "vin", length = 17, nullable = false)
+    @Column(name = "vin", nullable = false)
+//    @NotBlank(message = "VIN is required")
+//    @Size(min = 17, max = 17, message = "VIN must have 17 characters")
     private String vin;
 
-    @Column(name = "year")
+    @Column(name = "year", nullable = false)
     private int year;
 
-    @Column(name = "make")
+    @Column(name = "make", nullable = false)
     private String make;
 
-    @Column(name = "model")
+    @Column(name = "model", nullable = false)
     private String model;
 
-    @Column(name = "type")
+    @Column(name = "type", nullable = false)
     private String type; // car, truck, etc.
 
-    @Column(name = "color")
+    @Column(name = "color", nullable = false)
     private String color;
 
-    @Column(name = "miles")
+    @Column(name = "miles", nullable = false)
     private int miles;
 
-    @Column(name = "price")
+    @Column(name = "price", nullable = false)
     private BigDecimal price;
 
     public Vehicle() {
@@ -96,11 +100,11 @@ public class Vehicle {
         this.color = color;
     }
 
-    public int getOdometer() {
+    public int getMiles() {
         return miles;
     }
 
-    public void setOdometer(int miles) {
+    public void setMiles(int miles) {
         this.miles = miles;
     }
 
@@ -122,6 +126,6 @@ public class Vehicle {
     // use for adding new vehicles to .csv file
     public String toEncodedString(){
         return "\n" + getVin() + "|" + getYear() + "|" + getMake() + "|" + getModel()
-                + "|" + getType() + "|" + getColor() + "|" + getOdometer() + "|" + getPrice();
+                + "|" + getType() + "|" + getColor() + "|" + getMiles() + "|" + getPrice();
     }
 }

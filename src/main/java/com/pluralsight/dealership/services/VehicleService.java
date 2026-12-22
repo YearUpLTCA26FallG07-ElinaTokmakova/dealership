@@ -2,6 +2,7 @@ package com.pluralsight.dealership.services;
 
 import com.pluralsight.dealership.models.Vehicle;
 import com.pluralsight.dealership.repositories.VehicleRepository;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.util.List;
@@ -121,24 +122,27 @@ public class VehicleService {
     public List<Vehicle> getVehiclesByMaxMiles(int maxMiles) {
         return vehicleRepository.findByMilesLessThanEqual(maxMiles);
     }
-}
-//
-//    /**
-//     * Adds new product to database
-//     * Product with a blank name is rejected with an IllegalArgumentException
-//     * Product with negative price is rejected
-//     *
-//     * @return added product
-//     */
-//    public Product addNewProduct(Product product) {
-//        // Check if name is blank
-//        if (product == null
-//                || product.getName().isBlank()
-//                || product.getName() == null) {
-//            throw new IllegalArgumentException("Product name cannot be blank.");
-//        }
-//
-//        // Check if category is blank
+
+
+    /**
+     * Add new vehicle
+     * All fields should be not empty.
+     * Vin should be 17 characters long.
+     * Price should be more than 0.
+     *
+     * @return added product or 400 bad request with error message.
+     */
+    public Vehicle addNewVehicle(Vehicle vehicle) {
+        String vin = vehicle.getVin().trim().toUpperCase();
+        vehicle.setVin(vin);
+
+        if (vehicleRepository.existsById(vin)) {
+            throw new IllegalArgumentException("Vehicle already exists with this VIN: " + vin);
+        }
+
+        return vehicleRepository.save(vehicle);
+    }
+    //        // Check if category is blank
 //        if (product.getCategory().isBlank()
 //                || product.getCategory() == null) {
 //            throw new IllegalArgumentException("Product category cannot be blank.");
@@ -148,9 +152,7 @@ public class VehicleService {
 //        if (product.getPrice().compareTo(new BigDecimal("0.00")) < 0) {
 //            throw new IllegalArgumentException("Product unit price should be more than 0.");
 //        }
-//
-//        return productRepository.save(product);
-//    }
+}
 //
 //    /**
 //     * Finds existing product by id and updates other fields

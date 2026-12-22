@@ -96,8 +96,8 @@ public class Dealership {
         // if odometer within range – add to result list
         ArrayList<Vehicle> result = new ArrayList<>();
         for (Vehicle v : inventory) {
-            if ((v.getOdometer() >= min && v.getOdometer() <= max) ||
-                    (v.getOdometer() >= min && max == 0)) {
+            if ((v.getMiles() >= min && v.getMiles() <= max) ||
+                    (v.getMiles() >= min && max == 0)) {
                 result.add(v);
             }
         }

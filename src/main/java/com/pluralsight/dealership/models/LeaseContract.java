@@ -74,7 +74,7 @@ public class LeaseContract extends Contract {
                 "\nVehicle: " + getVehicleSold().getYear()
                 + "|" + getVehicleSold().getMake() + "|" + getVehicleSold().getModel()
                 + "|" + getVehicleSold().getType() + "|" + getVehicleSold().getColor()
-                + "|" + getVehicleSold().getOdometer() + " miles " +
+                + "|" + getVehicleSold().getMiles() + " miles " +
                 "\nBase price: $" + getVehicleSold().getPrice() +
                 "\nResidual price after paying off: $" + getExpectedEndingValue() +
                 "\nLease fee: $" + getLeaseFee() +
@@ -93,7 +93,7 @@ public class LeaseContract extends Contract {
                 + "|" + getVehicleSold().getVin() + "|" + getVehicleSold().getYear()
                 + "|" + getVehicleSold().getMake() + "|" + getVehicleSold().getModel()
                 + "|" + getVehicleSold().getType() + "|" + getVehicleSold().getColor()
-                + "|" + getVehicleSold().getOdometer() + "|" + getVehicleSold().getPrice()
+                + "|" + getVehicleSold().getMiles() + "|" + getVehicleSold().getPrice()
                 + "|" + getExpectedEndingValue() + "|" + getLeaseFee() + "|" + getTotalPrice()
                 + "|" + getMonthlyPayment();
     }
