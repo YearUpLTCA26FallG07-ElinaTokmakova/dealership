@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -33,12 +34,6 @@ public class VehicleController {
         return ResponseEntity.ok(vehicleService.getAllVehicles());
     }
 
-    //Create one or multiple GET methods: that accept a path param or query string
-    //parameter for the following fields:
-    //minPrice maxPrice make model minYear
-    //maxYear color minMiles maxMiles type
-    //
-
     /**
      * Get a vehicle by vin
      * @return vehicle or 404 not found
@@ -50,4 +45,31 @@ public class VehicleController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
+    /**
+     * Gets all vehicles above or equal minimum price
+     * @return list
+     */
+    @GetMapping("/minprice/{minPrice}")
+    public List<Vehicle> getVehiclesByMinPrice(@PathVariable BigDecimal minPrice) {
+        return vehicleService.getVehiclesByMinPrice(minPrice);
+    }
+
+    /**
+     * Gets all vehicles less or equal maximum price
+     * @return list
+     */
+    @GetMapping("/maxprice/{maxPrice}")
+    public List<Vehicle> getVehiclesByMaxPrice(@PathVariable BigDecimal maxPrice) {
+        return vehicleService.getVehiclesByMaxPrice(maxPrice);
+    }
+
+    //todo make
+    //todo model
+    //todo minYear
+    //todo maxYear
+    //todo color
+    //todo minMiles
+    //todo maxMiles
+    //todo type
 }

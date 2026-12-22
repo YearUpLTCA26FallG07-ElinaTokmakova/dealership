@@ -5,6 +5,7 @@ import com.pluralsight.dealership.repositories.VehicleRepository;
 import org.springframework.stereotype.Service;
 
 import javax.swing.text.html.Option;
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -26,12 +27,39 @@ public class VehicleService {
     }
 
     /**
-     * Finds vehicle by vin
+     * Gets vehicle by vin
      * @return one vehicle or exception message
      */
     public Optional<Vehicle> getVehicleByVin(String vin) {
         return vehicleRepository.findByVinEqualsIgnoreCase(vin);
     }
+
+    /**
+     * Gets vehicles above or equal minimum price
+     * @param minPrice minimum price for vehicle
+     * @return list
+     */
+    public List<Vehicle> getVehiclesByMinPrice(BigDecimal minPrice) {
+        return vehicleRepository.findByPriceGreaterThanEqual(minPrice);
+    }
+
+    /**
+     * Gets vehicles less or equal maximum price
+     * @param maxPrice maximum price for vehicle
+     * @return list
+     */
+    public List<Vehicle> getVehiclesByMaxPrice(BigDecimal maxPrice) {
+        return vehicleRepository.findByPriceLessThanEqual(maxPrice);
+    }
+
+    //todo make
+    //todo model
+    //todo minYear
+    //todo maxYear
+    //todo color
+    //todo minMiles
+    //todo maxMiles
+    //todo type
 }
 //
 //    /**
