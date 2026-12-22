@@ -13,5 +13,6 @@ public interface VehicleRepository extends JpaRepository<Vehicle, String> {
     Optional<Vehicle> findByVinEqualsIgnoreCase(String vin);
     List<Vehicle> findByPriceGreaterThanEqual(BigDecimal minPrice);
     List<Vehicle> findByPriceLessThanEqual(BigDecimal maxPrice);
-
+    List<Vehicle> findByMakeContainingIgnoreCase(String make);
+    List<Vehicle> findByModelContainingIgnoreCase(String model);
 }

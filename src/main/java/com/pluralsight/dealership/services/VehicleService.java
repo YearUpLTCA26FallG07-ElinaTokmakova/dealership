@@ -31,7 +31,7 @@ public class VehicleService {
      * @return one vehicle or exception message
      */
     public Optional<Vehicle> getVehicleByVin(String vin) {
-        return vehicleRepository.findByVinEqualsIgnoreCase(vin);
+        return vehicleRepository.findByVinEqualsIgnoreCase(vin.trim());
     }
 
     /**
@@ -52,8 +52,23 @@ public class VehicleService {
         return vehicleRepository.findByPriceLessThanEqual(maxPrice);
     }
 
-    //todo make
-    //todo model
+    /**
+     * Gets vehicles by make
+     * @param make prompt, case-insensitive and trims leading and trailing spaces
+     * @return list where vehicles' make matches partially or fully
+     */
+    public List<Vehicle> getVehiclesByMake(String make) {
+        return vehicleRepository.findByMakeContainingIgnoreCase(make.trim());
+    }
+
+    /**
+     * Gets vehicles by model
+     * @param model prompt, case-insensitive and trims leading and trailing spaces
+     * @return list where vehicles' model matches partially or fully
+     */
+    public List<Vehicle> getVehiclesByModel(String model) {
+        return vehicleRepository.findByModelContainingIgnoreCase(model.trim());
+    }
     //todo minYear
     //todo maxYear
     //todo color

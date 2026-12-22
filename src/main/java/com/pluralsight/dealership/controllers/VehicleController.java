@@ -41,7 +41,7 @@ public class VehicleController {
      */
     @GetMapping("/{vin}")
     public ResponseEntity<Vehicle> getVehicleByVin(@PathVariable String vin) {
-        return vehicleService.getVehicleByVin(vin)
+        return vehicleService.getVehicleByVin(vin.trim())
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
@@ -64,8 +64,23 @@ public class VehicleController {
         return vehicleService.getVehiclesByMaxPrice(maxPrice);
     }
 
-    //todo make
-    //todo model
+    /**
+     * Get vehicles by make
+     * @return list
+     */
+    @GetMapping("/make/{make}")
+    public List<Vehicle> getVehiclesByMake(@PathVariable String make) {
+        return vehicleService.getVehiclesByMake(make.trim());
+    }
+
+    /**
+     * Get vehicles by make
+     * @return list
+     */
+    @GetMapping("/model/{model}")
+    public List<Vehicle> getVehiclesByModel(@PathVariable String model) {
+        return vehicleService.getVehiclesByModel(model.trim());
+    }
     //todo minYear
     //todo maxYear
     //todo color
