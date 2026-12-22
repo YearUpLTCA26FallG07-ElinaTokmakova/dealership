@@ -6,6 +6,7 @@ import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -154,6 +155,48 @@ public class VehicleService {
             throw new IllegalArgumentException("Vehicle already exists with this VIN: " + vin);
         }
 
+        // Validate fields
+        if(vin.isBlank()) {
+            throw new IllegalArgumentException("VIN is required.");
+        }
+        if(vin.length() != 17) {
+            throw new IllegalArgumentException("VIN should be 17 characters long.");
+        }
+        if (vehicle.getYear() == null) {
+            throw new IllegalArgumentException("Year is required.");
+        }
+        if (vehicle.getYear() < 1900
+                || vehicle.getYear() > LocalDate.now().getYear()) {
+            throw new IllegalArgumentException("Year should be between 1900 and current year.");
+        }
+        if (vehicle.getMake() == null
+                || vehicle.getMake().isBlank()) {
+            throw new IllegalArgumentException("Make is required.");
+        }
+        if (vehicle.getModel() == null
+                || vehicle.getModel().isBlank()) {
+            throw new IllegalArgumentException("Model is required.");
+        }
+        if (vehicle.getColor() == null
+                || vehicle.getColor().isBlank()) {
+            throw new IllegalArgumentException("Color is required.");
+        }
+        if (vehicle.getType() == null
+                || vehicle.getType().isBlank()) {
+            throw new IllegalArgumentException("Type is required.");
+        }
+        if (vehicle.getPrice() == null) {
+            throw new IllegalArgumentException("Price is required.");
+        }
+        if (vehicle.getPrice().compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Price should be more than 0.00.");
+        }
+        if (vehicle.getMiles() == null) {
+            throw new IllegalArgumentException("Miles are required.");
+        }
+        if (vehicle.getMiles() < 0) {
+            throw new IllegalArgumentException("Miles should be greater or equal to 0.");
+        }
         return vehicleRepository.save(vehicle);
     }
 
@@ -190,7 +233,8 @@ public class VehicleService {
                             && updated.getYear() > 1900) {
                         existing.setYear(updated.getYear());
                     }
-                    if (updated.getMiles() >= 0) {
+                    if (updated.getMiles() != null
+                            && updated.getMiles() >= 0) {
                         existing.setMiles(updated.getMiles());
                     }
                     if (updated.getPrice() != null

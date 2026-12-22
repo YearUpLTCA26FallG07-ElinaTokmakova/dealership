@@ -33,7 +33,7 @@ public class Vehicle {
     private String color;
 
     @Column(name = "miles", nullable = false)
-    private int miles;
+    private Integer miles;
 
     @Column(name = "price", nullable = false)
     private BigDecimal price;
@@ -100,7 +100,7 @@ public class Vehicle {
         this.color = color;
     }
 
-    public int getMiles() {
+    public Integer getMiles() {
         return miles;
     }
 
