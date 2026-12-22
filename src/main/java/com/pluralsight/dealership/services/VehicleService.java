@@ -4,7 +4,9 @@ import com.pluralsight.dealership.models.Vehicle;
 import com.pluralsight.dealership.repositories.VehicleRepository;
 import org.springframework.stereotype.Service;
 
+import javax.swing.text.html.Option;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class VehicleService {
@@ -22,22 +24,15 @@ public class VehicleService {
     public List<Vehicle> getAllVehicles() {
         return vehicleRepository.findAll();
     }
-}
 
-//
-//    /**
-//     * Finds product by id
-//     * Optional<Product> get might not find anything. Instead
-//     * of returning null, Spring returns an Optional. It forces you to
-//     * handle the "not found" case explicitly.
-//     *
-//     * @return one product with prompted id or exception message
-//     */
-//    public Optional<Product> getProductById(Long id) {
-//        return productRepository.findById(id);
-/// /                // Runtime exception gets 500 internal server error
-/// /                .orElseThrow(() -> new RuntimeException("Product not found with id: " + id));
-//    }
+    /**
+     * Finds vehicle by vin
+     * @return one vehicle or exception message
+     */
+    public Optional<Vehicle> getVehicleByVin(String vin) {
+        return vehicleRepository.findByVinEqualsIgnoreCase(vin);
+    }
+}
 //
 //    /**
 //     * Adds new product to database
