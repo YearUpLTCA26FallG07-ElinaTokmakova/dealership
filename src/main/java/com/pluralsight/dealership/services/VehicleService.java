@@ -77,7 +77,6 @@ public class VehicleService {
         return vehicleRepository.findByYearGreaterThanEqual(minYear);
     }
 
-    //todo maxYear
     /**
      * Gets vehicles by maximum year
      * @param maxYear newest year of vehicle
@@ -86,10 +85,42 @@ public class VehicleService {
     public List<Vehicle> getVehiclesByMaxYear(int maxYear) {
         return vehicleRepository.findByYearLessThanEqual(maxYear);
     }
-    //todo color
-    //todo minMiles
-    //todo maxMiles
-    //todo type
+
+    /**
+     * Gets vehicles by color
+     * @param color prompt, case-insensitive and trims leading and trailing spaces
+     * @return list
+     */
+    public List<Vehicle> getVehiclesByColor(String color) {
+        return vehicleRepository.findByColorContainingIgnoreCase(color);
+    }
+
+    /**
+     * Gets vehicles by type
+     * @param type prompt, case-insensitive and trims leading and trailing spaces
+     * @return list
+     */
+    public List<Vehicle> getVehiclesByType(String type) {
+        return vehicleRepository.findByTypeContainingIgnoreCase(type);
+    }
+
+    /**
+     * Gets vehicles by minimum miles
+     * @param minMiles minimum miles prompted
+     * @return vehicles with equal or more miles
+     */
+    public List<Vehicle> getVehiclesByMinMiles(int minMiles) {
+        return vehicleRepository.findByMilesGreaterThanEqual(minMiles);
+    }
+
+    /**
+     * Gets vehicles by maximum miles
+     * @param maxMiles maximum miles prompted
+     * @return vehicles with equal or fewer miles
+     */
+    public List<Vehicle> getVehiclesByMaxMiles(int maxMiles) {
+        return vehicleRepository.findByMilesLessThanEqual(maxMiles);
+    }
 }
 //
 //    /**

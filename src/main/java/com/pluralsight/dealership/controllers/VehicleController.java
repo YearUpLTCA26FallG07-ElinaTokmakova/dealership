@@ -99,8 +99,39 @@ public class VehicleController {
         return vehicleService.getVehiclesByMaxYear(maxYear);
     }
 
-    //todo color
-    //todo minMiles
-    //todo maxMiles
-    //todo type
+    /**
+     * Get vehicles by color
+     * @return list
+     */
+    @GetMapping("/color/{color}")
+    public List<Vehicle> getVehiclesByColor(@PathVariable String color) {
+        return vehicleService.getVehiclesByColor(color.trim());
+    }
+
+    /**
+     * Get vehicles by type
+     * @return list
+     */
+    @GetMapping("/type/{type}")
+    public List<Vehicle> getVehiclesByType(@PathVariable String type) {
+        return vehicleService.getVehiclesByType(type.trim());
+    }
+
+    /**
+     * Get vehicles by minimum miles
+     * @return list or 400 bad request if not int
+     */
+    @GetMapping("/minmiles/{minMiles}")
+    public List<Vehicle> getVehiclesByMinMiles(@PathVariable int minMiles) {
+        return vehicleService.getVehiclesByMinMiles(minMiles);
+    }
+
+    /**
+     * Get vehicles by maximum miles
+     * @return list or 400 bad request if not int
+     */
+    @GetMapping("/maxmiles/{maxMiles}")
+    public List<Vehicle> getVehiclesByMaxMiles(@PathVariable int maxMiles) {
+        return vehicleService.getVehiclesByMaxMiles(maxMiles);
+    }
 }
