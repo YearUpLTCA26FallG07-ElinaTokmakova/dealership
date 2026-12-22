@@ -18,7 +18,7 @@ public class Vehicle {
     private String vin;
 
     @Column(name = "year", nullable = false)
-    private int year;
+    private Integer year;
 
     @Column(name = "make", nullable = false)
     private String make;
@@ -41,7 +41,7 @@ public class Vehicle {
     public Vehicle() {
     }
 
-    public Vehicle(String vin, int year, String make, String model, String type, String color, int miles, BigDecimal price) {
+    public Vehicle(String vin, Integer year, String make, String model, String type, String color, int miles, BigDecimal price) {
         this.vin = vin;
         this.year = year;
         this.make = make;
@@ -60,7 +60,7 @@ public class Vehicle {
         this.vin = vin;
     }
 
-    public int getYear() {
+    public Integer getYear() {
         return year;
     }
 

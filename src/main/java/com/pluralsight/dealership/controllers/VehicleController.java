@@ -154,4 +154,20 @@ public class VehicleController {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
+
+    /**
+     * Update existing vehicle
+     * @param vin vehicle vin
+     * @param vehicle existing vehicle
+     * @return 200 OK updated vehicle or 404 not found
+     */
+    @PutMapping("/{vin}")
+    public ResponseEntity<Vehicle> updateVehicle(
+            @PathVariable String vin,
+            @RequestBody Vehicle vehicle) {
+
+        return vehicleService.updateVehicle(vin, vehicle)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
 }
