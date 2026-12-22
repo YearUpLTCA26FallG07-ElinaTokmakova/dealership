@@ -17,7 +17,7 @@ public class VehicleController {
 
 
     // Access to service
-    private VehicleService vehicleService;
+    private final VehicleService vehicleService;
 
     public VehicleController(VehicleService vehicleService) {
         this.vehicleService = vehicleService;
@@ -37,7 +37,6 @@ public class VehicleController {
     /**
      * Get a vehicle by vin
      * @return vehicle or 404 not found
-     * @PathVariable extracts {vin} from the URL.
      */
     @GetMapping("/{vin}")
     public ResponseEntity<Vehicle> getVehicleByVin(@PathVariable String vin) {
@@ -81,8 +80,25 @@ public class VehicleController {
     public List<Vehicle> getVehiclesByModel(@PathVariable String model) {
         return vehicleService.getVehiclesByModel(model.trim());
     }
-    //todo minYear
-    //todo maxYear
+
+    /**
+     * Get vehicles by minimum year
+     * @return list or 400 bad request if not int
+     */
+    @GetMapping("/minyear/{minYear}")
+    public List<Vehicle> getVehiclesByMinYear(@PathVariable int minYear) {
+        return vehicleService.getVehiclesByMinYear(minYear);
+    }
+
+    /**
+     * Get vehicles by maximum year
+     * @return list or 400 bad request if not int
+     */
+    @GetMapping("/maxyear/{maxYear}")
+    public List<Vehicle> getVehiclesByMaxYear(@PathVariable int maxYear) {
+        return vehicleService.getVehiclesByMaxYear(maxYear);
+    }
+
     //todo color
     //todo minMiles
     //todo maxMiles

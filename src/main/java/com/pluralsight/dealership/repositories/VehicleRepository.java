@@ -11,8 +11,14 @@ public interface VehicleRepository extends JpaRepository<Vehicle, String> {
 
     // Custom query methods
     Optional<Vehicle> findByVinEqualsIgnoreCase(String vin);
+
     List<Vehicle> findByPriceGreaterThanEqual(BigDecimal minPrice);
     List<Vehicle> findByPriceLessThanEqual(BigDecimal maxPrice);
+
     List<Vehicle> findByMakeContainingIgnoreCase(String make);
+
     List<Vehicle> findByModelContainingIgnoreCase(String model);
+
+    List<Vehicle> findByYearGreaterThanEqual(int minYear);
+    List<Vehicle> findByYearLessThanEqual(int maxYear);
 }

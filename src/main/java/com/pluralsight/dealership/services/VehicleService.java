@@ -3,8 +3,6 @@ package com.pluralsight.dealership.services;
 import com.pluralsight.dealership.models.Vehicle;
 import com.pluralsight.dealership.repositories.VehicleRepository;
 import org.springframework.stereotype.Service;
-
-import javax.swing.text.html.Option;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
@@ -69,8 +67,25 @@ public class VehicleService {
     public List<Vehicle> getVehiclesByModel(String model) {
         return vehicleRepository.findByModelContainingIgnoreCase(model.trim());
     }
-    //todo minYear
+
+    /**
+     * Gets vehicles by minimum year
+     * @param minYear oldest year of vehicle
+     * @return vehicles equal or newer than prompted year
+     */
+    public List<Vehicle> getVehiclesByMinYear(int minYear) {
+        return vehicleRepository.findByYearGreaterThanEqual(minYear);
+    }
+
     //todo maxYear
+    /**
+     * Gets vehicles by maximum year
+     * @param maxYear newest year of vehicle
+     * @return vehicles equal or older than prompted year
+     */
+    public List<Vehicle> getVehiclesByMaxYear(int maxYear) {
+        return vehicleRepository.findByYearLessThanEqual(maxYear);
+    }
     //todo color
     //todo minMiles
     //todo maxMiles
