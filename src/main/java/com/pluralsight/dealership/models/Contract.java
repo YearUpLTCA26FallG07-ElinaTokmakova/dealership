@@ -1,21 +1,54 @@
 package com.pluralsight.dealership.models;
 
+import jakarta.persistence.*;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+@MappedSuperclass
 public abstract class Contract {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "contract_id")
+    private Long contractId;
+
+    @Column(name = "contract_date")
     private String date;
+
+    @Column(name = "customer_name")
     private String name;
+
+    @Column(name = "customer_email")
     private String customerEmail;
+
+    @ManyToOne(optional = false) // Every contract must have a Vehicle
+    // name: column name in contracts table
+    // referencedColumnName: column name in vehicles table
+    // nullable = false: column cannot be empty
+    @JoinColumn(name = "vin", referencedColumnName = "vin", nullable = false)
     private Vehicle vehicleSold;
+
+    @Column(name = "total_price")
     private BigDecimal totalPrice;
+
+    @Column(name = "monthly_payment")
     private BigDecimal monthlyPayment;
 
-    public Contract(String date, String name, String customerEmail, Vehicle vehicleSold) {
+    public Contract(Long contractId, String date, String name, String customerEmail, Vehicle vehicleSold) {
+        this.contractId = contractId;
         this.date = LocalDate.now().toString();
         this.name = name;
         this.customerEmail = customerEmail;
         this.vehicleSold = vehicleSold;
+    }
+
+    public Long getContractId() {
+        return contractId;
+    }
+
+    public void setContractId(Long contractId) {
+        this.contractId = contractId;
     }
 
     public String getDate() {

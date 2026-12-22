@@ -1,23 +1,34 @@
 package com.pluralsight.dealership.models;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-//@Entity
-//@Table(name="sales_contracts")
+@Entity
+@Table(name="sales_contracts")
 public class SalesContract extends Contract {
+
+    @Column(name = "sales_tax")
     private BigDecimal salesTax;
+
+    @Column(name = "recording_fee")
     private BigDecimal recordingFee;
+
+    @Column(name = "processing_fee")
     private BigDecimal processingFee;
+
+    @Column(name = "is_financed")
     private boolean isFinanced; // Whether customer want to finance (yes/no)
+
+    @Column(name = "loan_percent")
     private BigDecimal loanPercent; // 4.25% for 48 months if the price is $10,000 or more;
     // Otherwise they are at 5.25% for 24 months
 
-    public SalesContract(String date, String name, String customerEmail, Vehicle vehicleSold, boolean isFinanced) {
-        super(date, name, customerEmail, vehicleSold);
+    public SalesContract(Long contractId, String date, String name, String customerEmail, Vehicle vehicleSold, boolean isFinanced) {
+        super(contractId, date, name, customerEmail, vehicleSold);
         this.salesTax = BigDecimal.valueOf(5); // Sales tax = 5%
         this.recordingFee = BigDecimal.valueOf(100.00).setScale(2, RoundingMode.HALF_UP); // Recording fee = $100;
         if (vehicleSold.getPrice().compareTo(BigDecimal.valueOf(10000.00)) < 0) {

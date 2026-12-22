@@ -1,20 +1,27 @@
 package com.pluralsight.dealership.models;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-//@Entity
-//@Table(name="lease_contracts")
+@Entity
+@Table(name="lease_contracts")
 public class LeaseContract extends Contract {
+
+    @Column(name = "expected_ending_value")
     private BigDecimal expectedEndingValue; // 50% of the original price
+
+    @Column(name = "lease_fee")
     private BigDecimal leaseFee; // 7% of the original price
+
+    @Column(name = "lease_percent")
     private BigDecimal leasePercent; // 4.0% percent
 
-    public LeaseContract(String date, String name, String customerEmail, Vehicle vehicleSold) {
-        super(date, name, customerEmail, vehicleSold);
+    public LeaseContract(Long contractId, String date, String name, String customerEmail, Vehicle vehicleSold) {
+        super(contractId, date, name, customerEmail, vehicleSold);
         this.expectedEndingValue = vehicleSold.getPrice() // 50% of the original price
                 .divide(BigDecimal.valueOf(2.00))
                 .setScale(2, RoundingMode.HALF_UP);
