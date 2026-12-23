@@ -35,9 +35,11 @@ public abstract class Contract {
     @Column(name = "monthly_payment")
     private BigDecimal monthlyPayment;
 
+    public Contract() {}
+
     public Contract(Long contractId, String date, String name, String customerEmail, Vehicle vehicleSold) {
         this.contractId = contractId;
-        this.date = LocalDate.now().toString();
+        this.date = (date == null || date.isBlank()) ? LocalDate.now().toString() : date;
         this.name = name;
         this.customerEmail = customerEmail;
         this.vehicleSold = vehicleSold;

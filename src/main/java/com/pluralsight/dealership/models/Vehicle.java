@@ -1,5 +1,6 @@
 package com.pluralsight.dealership.models;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 
@@ -38,6 +39,7 @@ public class Vehicle {
     @Column(name = "price", nullable = false)
     private BigDecimal price;
 
+    @JsonCreator
     public Vehicle() {
     }
 
@@ -64,7 +66,7 @@ public class Vehicle {
         return year;
     }
 
-    public void setYear(int year) {
+    public void setYear(Integer year) {
         this.year = year;
     }
 
@@ -104,7 +106,7 @@ public class Vehicle {
         return miles;
     }
 
-    public void setMiles(int miles) {
+    public void setMiles(Integer miles) {
         this.miles = miles;
     }
 

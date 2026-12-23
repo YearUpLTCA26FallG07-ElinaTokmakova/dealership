@@ -252,24 +252,3 @@ public class VehicleService {
         vehicleRepository.deleteById(vin);
     }
 }
-
-
-//
-//    /**
-//     * Find products by id
-//     *
-//     * @return list of products
-//     */
-//    public List<Product> getProductsByName(String name) {
-//        return productRepository.findByNameContainingIgnoreCase(name);
-//    }
-//
-//    /**
-//     * Find products by id
-//     *
-//     * @return list of products
-//     */
-//    public List<Product> getProductsByCategory(String category) {
-//        return productRepository.findByCategoryIgnoreCase(category);
-//    }
-//}

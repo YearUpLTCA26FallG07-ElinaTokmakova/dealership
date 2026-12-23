@@ -142,7 +142,7 @@ public class VehicleController {
     }
 
     /**
-     * Add a new product
+     * Add a new vehicle
      * @return 201 Created status or 400 bad request if vin already exists in database
      */
     @PostMapping

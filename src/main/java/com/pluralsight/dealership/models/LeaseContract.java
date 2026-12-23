@@ -1,5 +1,6 @@
 package com.pluralsight.dealership.models;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -18,17 +19,26 @@ public class LeaseContract extends Contract {
     private BigDecimal leaseFee; // 7% of the original price
 
     @Column(name = "lease_percent")
-    private BigDecimal leasePercent; // 4.0% percent
+    private BigDecimal leasePercent; // 4.0% annual rate as a decimal fraction (0.04)
+
+    @JsonCreator
+    public LeaseContract() {}
 
     public LeaseContract(Long contractId, String date, String name, String customerEmail, Vehicle vehicleSold) {
         super(contractId, date, name, customerEmail, vehicleSold);
-        this.expectedEndingValue = vehicleSold.getPrice() // 50% of the original price
+        if (vehicleSold == null || vehicleSold.getPrice() == null) {
+            throw new IllegalArgumentException("Vehicle with a valid price is required.");
+        }
+        BigDecimal price = vehicleSold.getPrice();
+        this.expectedEndingValue = price // 50% of the original price
                 .divide(BigDecimal.valueOf(2.00))
                 .setScale(2, RoundingMode.HALF_UP);
-        this.leaseFee = vehicleSold.getPrice() // 7% of the original price
+        this.leaseFee = price // 7% of the original price
                 .multiply(BigDecimal.valueOf(0.07))
                 .setScale(2, RoundingMode.HALF_UP);
         this.leasePercent = BigDecimal.valueOf(0.04); // All leases are financed at 4.0% for 36 months
+        setTotalPrice(getTotalPrice());
+        setMonthlyPayment(getMonthlyPayment());
     }
 
     public BigDecimal getExpectedEndingValue() {
@@ -59,8 +69,8 @@ public class LeaseContract extends Contract {
     public BigDecimal getTotalPrice() {
         // Total price of a lease = Expected Ending Value + Lease Fee
         return getExpectedEndingValue()
-                .add(getLeaseFee()
-                        .setScale(2, RoundingMode.HALF_UP));
+                .add(getLeaseFee())
+                .setScale(2, RoundingMode.HALF_UP);
     }
 
     @Override
@@ -70,14 +80,13 @@ public class LeaseContract extends Contract {
                 .multiply(getTotalPrice())
                 .multiply(BigDecimal.valueOf(3)) // All leases are financed at 4.0% for 36 months = 3 years
                 .add(getTotalPrice())
-                .divide(BigDecimal.valueOf(36))
-                .setScale(2,RoundingMode.HALF_UP);
+                .divide(BigDecimal.valueOf(36), 2, RoundingMode.HALF_UP);
     }
 
 
     @Override // Display contract info to customer
     public String toString() {
-        return "\nSales contract" +
+        return "\nLease contract" +
                 "\nVehicle: " + getVehicleSold().getYear()
                 + "|" + getVehicleSold().getMake() + "|" + getVehicleSold().getModel()
                 + "|" + getVehicleSold().getType() + "|" + getVehicleSold().getColor()
@@ -91,7 +100,7 @@ public class LeaseContract extends Contract {
                 "\nYou will pay: $" + getMonthlyPayment() + "/month for 36 months";
     }
 
-    // This method printing contract in .csv file format
+    // This method formats contract values for pipe-delimited file format
     public String toEncodedString() {
         // CONTRACT_TYPE|DATE|CUSTOMER_NAME|CUSTOMER_EMAIL|VIN|YEAR|MAKE|MODEL|
         //  VEHICLE_TYPE|COLOR|ODOMETER|VEHICLE_PRICE|
